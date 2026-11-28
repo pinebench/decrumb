@@ -24,7 +24,7 @@ func findProvider(r *Rules, name string) *Provider {
 
 // TestBundledPatternsCompile compiles the bundled file on its own (without
 // overrides), so an upstream update with a pattern Go can't compile fails
-// here (spec §6, regex compatibility).
+// here.
 func TestBundledPatternsCompile(t *testing.T) {
 	providers, err := parse(clearurls.Data)
 	if err != nil {
@@ -72,7 +72,7 @@ func TestBundledOverridesFileIsValid(t *testing.T) {
 	}
 }
 
-// TestOverridesHaveSources checks spec §8: every pattern in overrides.json
+// TestOverridesHaveSources checks that every pattern in overrides.json
 // has a source URL in its provider's "sources" map, and every source belongs
 // to a pattern.
 func TestOverridesHaveSources(t *testing.T) {
@@ -282,7 +282,7 @@ func TestInvalidInput(t *testing.T) {
 }
 
 // TestReadableErrors checks the exact text of errors a --rules user sees
-// for a broken file: no Go type names (spec §6, "Loading behavior").
+// for a broken file: no Go type names.
 func TestReadableErrors(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -319,7 +319,7 @@ func TestOverrideRuleCount(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// The first override entries (spec §8): 11 globalRules rules.
+	// The first override entries: 11 globalRules rules.
 	if n < 11 {
 		t.Errorf("OverrideRuleCount() = %d, want at least 11", n)
 	}

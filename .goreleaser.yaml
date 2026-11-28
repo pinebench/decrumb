@@ -1,4 +1,4 @@
-# GoReleaser v2 configuration (spec §14).
+# GoReleaser v2 configuration.
 # Run only by .github/workflows/release.yml (publish) and ci.yml (check + snapshot).
 version: 2
 
@@ -24,7 +24,9 @@ archives:
       - goos: windows
         formats: [zip]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
-    # The binary plus the files the LGPL-3.0 checklist (spec §8) requires.
+    # The binary plus what the bundled rules' LGPL-3.0 license requires us to
+    # ship with them: the license texts, the attribution (NOTICE) and the
+    # rules file itself.
     files:
       - README.md
       - LICENSE

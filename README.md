@@ -16,7 +16,7 @@ There are two ways to install decrumb:
 - **[`go install`](#option-2-go-install-for-developers-with-go)**: for
   developers who already have Go; builds decrumb from source.
 
-The examples use version `v0.1.0`. Each download walkthrough below starts by
+The examples use version `v0.1.1`. Each download walkthrough below starts by
 setting the version and your system's architecture once; every later command
 uses those values. To install another version, change only the `VERSION` line
 (`$Version` in PowerShell).
@@ -29,12 +29,12 @@ your system from this table:
 
 | System | Archive |
 |---|---|
-| Windows, most PCs (Intel/AMD, "x64") | `decrumb_0.1.0_windows_amd64.zip` |
-| Windows on Arm (e.g. Snapdragon laptops) | `decrumb_0.1.0_windows_arm64.zip` |
-| macOS, Apple Silicon (M1 and later) | `decrumb_0.1.0_darwin_arm64.tar.gz` |
-| macOS, Intel | `decrumb_0.1.0_darwin_amd64.tar.gz` |
-| Linux, most PCs and servers (x86-64) | `decrumb_0.1.0_linux_amd64.tar.gz` |
-| Linux on Arm (e.g. Raspberry Pi 4/5 with a 64-bit OS) | `decrumb_0.1.0_linux_arm64.tar.gz` |
+| Windows, most PCs (Intel/AMD, "x64") | `decrumb_0.1.1_windows_amd64.zip` |
+| Windows on Arm (e.g. Snapdragon laptops) | `decrumb_0.1.1_windows_arm64.zip` |
+| macOS, Apple Silicon (M1 and later) | `decrumb_0.1.1_darwin_arm64.tar.gz` |
+| macOS, Intel | `decrumb_0.1.1_darwin_amd64.tar.gz` |
+| Linux, most PCs and servers (x86-64) | `decrumb_0.1.1_linux_amd64.tar.gz` |
+| Linux on Arm (e.g. Raspberry Pi 4/5 with a 64-bit OS) | `decrumb_0.1.1_linux_arm64.tar.gz` |
 
 Each archive contains the `decrumb` program, `README.md`, the license files
 (`LICENSE`, `NOTICE`, `COPYING.LESSER`, `COPYING`) and the bundled ClearURLs
@@ -47,13 +47,13 @@ extract it (see [Verify your download](#verify-your-download)).
 
 You don't need the other files under Assets:
 
-- `decrumb_0.1.0_attestation.sigstore.json` is only used by the optional
+- `decrumb_0.1.1_attestation.sigstore.json` is only used by the optional
   [attestation check](#2-attestation-optional).
 - "Source code (zip)", "Source code (tar.gz)" and "Release attestation" are
   added by GitHub to every release. You don't need them.
 
 Release candidates (test versions, marked "Pre-release") have `-rc.N` in their
-file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
+file names, e.g. `decrumb_0.2.0-rc.1_linux_amd64.tar.gz`. You never need them.
 
 #### Windows (PowerShell)
 
@@ -67,7 +67,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    version and architecture once, in the same window:
 
    ```powershell
-   $Version = "0.1.0"   # the release you want
+   $Version = "0.1.1"   # the release you want
    $Arch = "amd64"      # from above: AMD64 → amd64, ARM64 → arm64
    ```
 
@@ -82,6 +82,10 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    Invoke-WebRequest "https://github.com/pinebench/decrumb/releases/download/v$Version/decrumb_${Version}_windows_${Arch}.zip" -OutFile "decrumb_${Version}_windows_${Arch}.zip"
    Invoke-WebRequest "https://github.com/pinebench/decrumb/releases/download/v$Version/checksums.txt" -OutFile checksums.txt
    ```
+
+   If the file comes out as `decrumb__windows_.zip`, or the download fails
+   with a 404 error, the two lines from step 1 weren't run in this window:
+   run them again, then retry.
 
    You can also download both files in your browser, from Assets on the
    [latest release](https://github.com/pinebench/decrumb/releases/latest).
@@ -136,7 +140,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    decrumb --version
    ```
 
-   The first line should read `decrumb v0.1.0`. If Windows shows a blue
+   The first line should read `decrumb v0.1.1`. If Windows shows a blue
    "Windows protected your PC" window instead, see
    [Security warnings on first run](#security-warnings-on-first-run).
 
@@ -155,7 +159,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    the version and architecture once, in the same window. For Apple Silicon:
 
    ```sh
-   VERSION=0.1.0
+   VERSION=0.1.1
    ARCH=arm64
    ```
 
@@ -171,6 +175,10 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    curl -LO https://github.com/pinebench/decrumb/releases/download/v${VERSION}/decrumb_${VERSION}_darwin_${ARCH}.tar.gz
    curl -LO https://github.com/pinebench/decrumb/releases/download/v${VERSION}/checksums.txt
    ```
+
+   If the file comes out as `decrumb__darwin_.tar.gz`, or the download fails
+   with a 404 error, the two lines from step 1 weren't run in this window:
+   run them again, then retry.
 
    You can also download both files in your browser, from Assets on the
    [latest release](https://github.com/pinebench/decrumb/releases/latest).
@@ -231,7 +239,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    decrumb --version
    ```
 
-   The first line should read `decrumb v0.1.0`.
+   The first line should read `decrumb v0.1.1`.
 
 8. **First test:**
 
@@ -248,7 +256,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    Then set the version and architecture once, in the same terminal:
 
    ```sh
-   VERSION=0.1.0
+   VERSION=0.1.1
    ARCH=amd64
    ```
 
@@ -264,6 +272,10 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    curl -LO https://github.com/pinebench/decrumb/releases/download/v${VERSION}/decrumb_${VERSION}_linux_${ARCH}.tar.gz
    curl -LO https://github.com/pinebench/decrumb/releases/download/v${VERSION}/checksums.txt
    ```
+
+   If the file comes out as `decrumb__linux_.tar.gz`, or the download fails
+   with a 404 error, the two lines from step 1 weren't run in this terminal:
+   run them again, then retry.
 
    (No `curl`? Use `wget` with the same URLs.)
 
@@ -297,7 +309,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    decrumb --version
    ```
 
-   The first line should read `decrumb v0.1.0`. If you get
+   The first line should read `decrumb v0.1.1`. If you get
    `decrumb: command not found`, `~/.local/bin` isn't on your PATH yet. Many
    distributions add it automatically at your next login; otherwise add it
    yourself. Do this only once, the first time you install decrumb: running
@@ -328,7 +340,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    go version
    ```
 
-   decrumb needs Go 1.27.3 or newer. (Go 1.21 and later download the needed
+   decrumb needs Go 1.27.4 or newer. (Go 1.21 and later download the needed
    version automatically.) No Go yet? Use
    [Option 1](#option-1-download-a-release), or install Go from
    [go.dev/dl](https://go.dev/dl/).
@@ -336,7 +348,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
 2. **Build and install:**
 
    ```sh
-   go install github.com/pinebench/decrumb/cmd/decrumb@v0.1.0
+   go install github.com/pinebench/decrumb/cmd/decrumb@v0.1.1
    ```
 
    Go downloads the source, checks it against Go's public checksum database,
@@ -371,7 +383,7 @@ file names, e.g. `decrumb_0.1.0-rc.1_linux_amd64.tar.gz`. You never need them.
    decrumb --version
    ```
 
-   The first line should read `decrumb v0.1.0`, the same as a release
+   The first line should read `decrumb v0.1.1`, the same as a release
    download; the rules line below it matches the release too.
 
 6. **First test:**
@@ -429,7 +441,7 @@ grep " decrumb_${VERSION}_linux_${ARCH}.tar.gz$" checksums.txt | sha256sum -c
 ```
 
 **Good result:** `OK: checksum matches` (Windows) or a line ending in `: OK`,
-e.g. `decrumb_0.1.0_linux_amd64.tar.gz: OK` (macOS, Linux).
+e.g. `decrumb_0.1.1_linux_amd64.tar.gz: OK` (macOS, Linux).
 
 **Bad result, the checksum did NOT match:** `FAILED: checksum does not match`
 (Windows), or a line ending in `FAILED` followed by
@@ -503,12 +515,12 @@ The following 1 attestation matched the policy criteria
 
 - Attestation #1
   - Build repo:..... pinebench/decrumb
-  - Build workflow:. .github/workflows/release.yml@refs/tags/v0.1.0
+  - Build workflow:. .github/workflows/release.yml@refs/tags/v0.1.1
   ...
 ```
 
 Check that **Build repo** is `pinebench/decrumb` and the workflow ends in
-`@refs/tags/v` plus the version you downloaded, e.g. `@refs/tags/v0.1.0`.
+`@refs/tags/v` plus the version you downloaded, e.g. `@refs/tags/v0.1.1`.
 
 **Bad result:** a message that verification failed, or that no attestations
 were found for the file. Don't run it: the file wasn't built by decrumb's
@@ -517,7 +529,7 @@ release workflow. Delete it, download it again from Assets on the
 still fails, please [report it privately](https://github.com/pinebench/decrumb/security).
 
 Each release also contains the attestation file itself,
-`decrumb_0.1.0_attestation.sigstore.json`, for checking without asking
+`decrumb_0.1.1_attestation.sigstore.json`, for checking without asking
 GitHub's API: download it into the same folder and add
 `--bundle decrumb_${VERSION}_attestation.sigstore.json` to the commands above
 (in PowerShell: `--bundle "decrumb_${Version}_attestation.sigstore.json"`).
@@ -579,6 +591,38 @@ decrumb prints one clean URL per line, in the same order. Flags may come
 before, between or after the URLs (`decrumb URL --json` works); after `--`,
 every argument is a URL, even one that starts with `-`.
 
+> [!IMPORTANT]
+> **Put quotes around every URL.** `&`, `?`, `#` and `;` mean something to
+> the shell, so an unquoted URL is cut short or rejected before decrumb even
+> sees it. In PowerShell, an unquoted URL with `&` fails with:
+>
+> ```text
+> The ampersand (&) character is not allowed. The & operator is reserved for future use; wrap an ampersand in double quotation marks ("&") to pass it as part of a string.
+> ```
+>
+> In bash and cmd.exe it's worse: there's no error, and everything from the
+> `&` on is silently dropped.
+>
+> | Shell | Quote with | If the URL itself contains `'` |
+> |---|---|---|
+> | PowerShell | single quotes: `decrumb 'https://example.com/?utm_source=x&id=7'` | double it: `decrumb 'https://example.com/it''s?id=7'` |
+> | bash, zsh, fish | single quotes: `decrumb 'https://example.com/?utm_source=x&id=7'` | use double quotes: `decrumb "https://example.com/it's?id=7"` |
+> | cmd.exe | double quotes: `decrumb "https://example.com/?utm_source=x&id=7"` | nothing special |
+>
+> **Or skip quoting:** copy the link, then clean it straight from the
+> clipboard and put the clean link back:
+>
+> - PowerShell: `Get-Clipboard | decrumb | Set-Clipboard` (or just
+>   `Get-Clipboard | decrumb` to see the result)
+> - macOS: `pbpaste | decrumb | pbcopy`
+> - Linux (Wayland): `wl-paste | decrumb | wl-copy`
+> - Linux (X11): `xclip -selection clipboard -o | decrumb | xclip -selection clipboard`
+>
+> Windows PowerShell 5.1 turns non-ASCII characters into `?` when it pipes
+> text to a program, so `пример.рф` arrives as `??????.??`. Run this line
+> once in that window first (it lasts until you close it):
+> `$OutputEncoding = [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false`
+
 ```
 $ decrumb 'https://example.com/page?utm_source=newsletter&id=7'
 https://example.com/page?id=7
@@ -586,8 +630,6 @@ https://example.com/page?id=7
 $ decrumb 'https://www.google.com/url?q=https%3A%2F%2Fexample.com%2Farticle%3Futm_source%3Dgoogle%26id%3D7&sa=D&ved=2ahUKE'
 https://example.com/article?id=7
 ```
-
-Quote URLs in the shell: `&` and `?` mean something to it.
 
 ### From stdin
 

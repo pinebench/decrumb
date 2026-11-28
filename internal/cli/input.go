@@ -8,7 +8,7 @@ import (
 )
 
 // maxLineLen is the longest input line accepted, in bytes, not counting the
-// line ending: 2 MB, Chrome's maximum URL length (spec §5).
+// line ending: 2 MB, Chrome's maximum URL length.
 const maxLineLen = 2 << 20
 
 // lineReader reads stdin line by line, with a limit on the line length.

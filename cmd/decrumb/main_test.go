@@ -13,7 +13,7 @@ import (
 )
 
 // TestBinary builds the real decrumb binary and runs it on the shared test
-// cases (spec §10) through stdin, the way a user's pipeline would.
+// cases (testdata/cases.json) through stdin, the way a user's pipeline would.
 func TestBinary(t *testing.T) {
 	if testing.Short() {
 		t.Skip("builds a binary")

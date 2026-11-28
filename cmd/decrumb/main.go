@@ -29,7 +29,7 @@ func main() {
 	}))
 }
 
-// resolveVersion returns the version --version shows (spec §14). A version
+// resolveVersion returns the version --version shows. A version
 // injected with -ldflags wins. Otherwise (go install) it is the module
 // version Go recorded in the binary, e.g. v0.1.0, unless that is missing,
 // empty or "(devel)". A pseudo-version is shown as "dev (<commit>, <date>)".

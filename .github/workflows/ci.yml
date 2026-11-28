@@ -62,7 +62,7 @@ jobs:
       - name: Rules integrity (SHA-256 matches SOURCE)
         run: go test -count=1 -run '^TestBundledRulesMatchSource$' ./internal/rules/clearurls
 
-  # Tests the release config without publishing anything (spec §14).
+  # Tests the release config without publishing anything.
   release-config:
     runs-on: ubuntu-latest
     steps:

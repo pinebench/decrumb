@@ -1,6 +1,6 @@
 name: Release
 
-# Releasing = pushing a v* tag on main (spec §14). See RELEASING.md.
+# Releasing = pushing a v* tag on main. See RELEASING.md.
 on:
   push:
     tags: ["v*"]
@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Releases are cut from main only (spec §14).
+      # Releases are cut from main only.
       - name: Check that the tagged commit is on main
         run: |
           git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main

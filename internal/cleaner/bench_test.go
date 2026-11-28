@@ -29,7 +29,7 @@ var benchURLs = []string{
 	"https://example.com/search?q=caf%C3%A9+au+lait&page=3&utm_source=newsletter&utm_medium=email&utm_campaign=autumn&utm_term=coffee&utm_content=link1&mc_eid=abc123&_hsenc=p2ANqtz",
 }
 
-// BenchmarkClean cleans the mix; one op is one URL. Spec §11 asks for
+// BenchmarkClean cleans the mix; one op is one URL. decrumb must clean
 // 10,000 URLs in under a second, that is under 100µs per URL.
 func BenchmarkClean(b *testing.B) {
 	c := bundled(b)
@@ -40,7 +40,8 @@ func BenchmarkClean(b *testing.B) {
 	}
 }
 
-// BenchmarkClean10k cleans 10,000 URLs per op, the spec §11 workload.
+// BenchmarkClean10k cleans 10,000 URLs per op, which must take under a
+// second.
 func BenchmarkClean10k(b *testing.B) {
 	c := bundled(b)
 	for b.Loop() {

@@ -1,5 +1,5 @@
 // Package cleaner removes tracking parameters from URLs and unwraps redirect
-// links, offline (spec §6). Build a Cleaner once with New, then call Clean
+// links, offline. Build a Cleaner once with New, then call Clean
 // for each URL.
 package cleaner
 
@@ -19,7 +19,7 @@ import (
 	"github.com/pinebench/decrumb/internal/scheme"
 )
 
-// MaxHops is the most redirects Clean unwraps for one URL (spec §6, step 5).
+// MaxHops is the most redirects Clean unwraps for one URL (step 5).
 const MaxHops = 5
 
 // ErrInvalidURL is wrapped by every error in Result.Err, so callers can
@@ -50,7 +50,7 @@ type Result struct {
 	Output string
 
 	// Changed is true if something was removed or unwrapped. Normalizing
-	// alone (trimming, adding https://) does not count (spec §5).
+	// alone (trimming, adding https://) does not count.
 	Changed bool
 
 	// Removed lists what was removed, in the order it was removed.
@@ -75,7 +75,7 @@ type Removal struct {
 	Name string
 
 	// Provider is the provider credited with the removal: the first one,
-	// in the §6 step 3 order, whose rule matched.
+	// in the order of step 3 (see Clean), whose rule matched.
 	Provider string
 
 	// From says where the removal happened.
@@ -91,7 +91,20 @@ const (
 	RawRule  Location = "rawRule"  // text removed by a raw rule (step 6)
 )
 
-// Clean cleans one URL, following spec §6 steps 1 to 8.
+// Clean cleans one URL in eight steps, which the rest of this file refers
+// to by number:
+//
+//  1. normalize: trim, encode whitespace, add a missing scheme, and check
+//     that the URL is valid;
+//  2. return a URL that isn't http(s) unchanged;
+//  3. find the providers whose URL pattern matches: site-specific ones
+//     first, then globalRules;
+//  4. skip the providers whose exceptions match the URL;
+//  5. if a provider's redirection matches, continue with the target from
+//     step 1, at most MaxHops times;
+//  6. apply the raw rules;
+//  7. remove the tracking parameters from the query and the fragment;
+//  8. keep everything else in its original order and encoding.
 func (c *Cleaner) Clean(input string) Result {
 	res := Result{Input: input}
 
@@ -283,7 +296,7 @@ func encodeSpaces(s string) string {
 }
 
 // activeProviders is steps 3 and 4: the providers whose urlPattern matches
-// s, in the §6 step 3 order (matcher.Match's order), without those that an
+// s, in step 3's order (matcher.Match's order), without those that an
 // exception skips for s. Exceptions are per provider: skipping one provider
 // leaves the others in place.
 func (c *Cleaner) activeProviders(s string) []*rules.Provider {

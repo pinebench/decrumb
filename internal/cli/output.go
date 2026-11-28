@@ -13,8 +13,8 @@ import (
 )
 
 // printer writes results to stdout as they come: plain text, plain text
-// with explanations, or a JSON document that is streamed result by result
-// (spec §5). Each result is written with a single Write call.
+// with explanations, or a JSON document that is streamed result by result.
+// Each result is written with a single Write call.
 type printer struct {
 	w       io.Writer
 	json    bool
@@ -65,7 +65,7 @@ func (p *printer) end() {
 	}
 }
 
-// jsonResult is one entry of the --json "results" list (spec §5). Output
+// jsonResult is one entry of the --json "results" list. Output
 // and Error are pointers so they can be null.
 type jsonResult struct {
 	Input           string        `json:"input"`

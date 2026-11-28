@@ -1,6 +1,6 @@
 # Releasing decrumb
 
-Releasing = pushing a `v*` tag on `main` (spec §14). The
+Releasing = pushing a `v*` tag on `main`. The
 [Release workflow](.github/workflows/release.yml) then does everything:
 tests → **your approval** → build, upload to a draft release, attest,
 publish → smoke test on Linux, macOS and Windows. Nothing is uploaded by hand.
@@ -13,7 +13,7 @@ why minor and major releases go through release candidates first.
 
 - Everything for the release is merged, and CI on `main` is green (including
   the GoReleaser snapshot build).
-- Pick the version (spec §14): patch `v0.1.x` for fixes and rules updates,
+- Pick the version: patch `v0.1.x` for fixes and rules updates,
   minor `v0.x.0` for features or changed output/flags.
 
 ```sh
@@ -57,7 +57,8 @@ git push origin v0.1.0
 ```
 
 Then the same steps: approve `release`, wait for `smoke`, check the release
-page, write the intro, and do the manual install test if required.
+page and write the intro. Then [update the README](#update-the-readme), and
+do the manual install test, if required, after that PR is merged.
 
 A patch release without an RC is the same: tag `vX.Y.Z` on `main` and
 follow these steps.
@@ -102,6 +103,19 @@ notes with a short intro, keeping the generated groups below it:
 
 Immutable releases lock the files and the tag; the title and notes stay
 editable.
+
+## Update the README
+
+Right after a final (non-RC) release is published, update the README's
+Install and Verify sections to the new version in a `docs:` PR: the "examples
+use version" line, the Assets table, the `VERSION=` and `$Version =` lines,
+every expected `decrumb vX.Y.Z` output, the `go install …@vX.Y.Z` line, the
+attestation example and file name, and the minimum Go version (from
+`go.mod`). Do the manual install test after that PR is merged, since the test
+follows the README.
+
+Release candidates don't change the README: it stays on the last final
+release.
 
 ## Manual install test
 

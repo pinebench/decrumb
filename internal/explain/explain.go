@@ -1,4 +1,4 @@
-// Package explain describes common tracking parameters (spec §7, explain).
+// Package explain describes common tracking parameters.
 // The descriptions live in params.json, which is embedded into the binary
 // and is also read by the browser extension.
 package explain
@@ -13,8 +13,7 @@ import (
 	"unicode/utf8"
 )
 
-// maxDescriptionLen is the longest description allowed, in characters
-// (spec §7: "about 100 characters at most").
+// maxDescriptionLen is the longest description allowed, in characters.
 const maxDescriptionLen = 100
 
 //go:embed params.json
@@ -50,7 +49,7 @@ type Entry struct {
 // name is the decoded name the cleaner reports, and provider is the
 // provider it credits. Names match case-insensitively; providers exactly.
 //
-// The first match wins, in this order (spec §7): exact name and provider,
+// The first match wins, in this order: exact name and provider,
 // exact name without provider, family and provider, family without
 // provider.
 func Describe(name, provider string) (Entry, bool) {
