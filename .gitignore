@@ -30,3 +30,6 @@ Thumbs.db
 # Personal Claude Code files (never commit)
 .claude/settings.local.json
 CLAUDE.local.md
+CLAUDE.md
+./claude/
+specs/
