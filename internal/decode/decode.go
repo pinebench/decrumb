@@ -1,5 +1,5 @@
 // Package decode turns a redirect target captured from a URL into the URL it
-// points to (spec §6, "Redirect target decoding").
+// points to.
 package decode
 
 import (
@@ -159,7 +159,8 @@ func usable(s string) (string, bool) {
 	}
 
 	if strings.HasPrefix(s, "//") {
-		// Protocol-relative, like //example.com/a (spec §6, step 1).
+		// Protocol-relative, like //example.com/a: https is added, the same
+		// as for input URLs.
 		s = "https:" + s
 	} else {
 		// No scheme at all, like Google AMP's amp/s/example.com/article.

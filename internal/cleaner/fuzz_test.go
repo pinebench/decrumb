@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// FuzzClean checks, for any input (spec §7, cleaner):
+// FuzzClean checks, for any input:
 //   - Clean never panics and always returns (the fuzzer reports hangs);
 //   - the output is either the trimmed input, unchanged (non-http(s)), or
 //     a valid http(s) URL;

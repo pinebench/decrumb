@@ -72,7 +72,7 @@ func TestMatchBundled(t *testing.T) {
 
 // TestMatchLookalikeHosts records what the upstream patterns do with hosts
 // that only look like a known site. These are not decrumb's choices: the
-// patterns are applied exactly as upstream wrote them (spec Â§7, matcher).
+// patterns are applied exactly as upstream wrote them.
 func TestMatchLookalikeHosts(t *testing.T) {
 	m := New(bundled(t))
 

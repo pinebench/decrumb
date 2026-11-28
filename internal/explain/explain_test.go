@@ -9,10 +9,11 @@ import (
 	"github.com/pinebench/decrumb/internal/rules"
 )
 
-// specList is the list of 60 from spec §7, in the spec's order. Some names
-// have one entry per provider (si, s, t, ref_src), so the file has more
-// entries than names; what must match is the set of names.
-var specList = []string{
+// describedParams lists the 60 parameter names that have a description,
+// grouped by kind. Some names have one entry per provider (si, s, t,
+// ref_src), so the file has more entries than names; what must match is the
+// set of names.
+var describedParams = []string{
 	// campaign tags
 	"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
 	// ad click IDs
@@ -35,15 +36,16 @@ var specList = []string{
 
 // TestParamsFile checks that the embedded params.json passes validation
 // (required fields, no duplicate name and provider, "*" rules, https
-// sources, description length) and covers exactly the spec's 60 names.
+// sources, description length) and covers exactly the 60 names in
+// describedParams.
 func TestParamsFile(t *testing.T) {
 	entries, err := parse(paramsJSON)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if len(specList) != 60 {
-		t.Fatalf("specList has %d names, want 60", len(specList))
+	if len(describedParams) != 60 {
+		t.Fatalf("describedParams has %d names, want 60", len(describedParams))
 	}
 	var names []string
 	for _, e := range entries {
@@ -51,14 +53,14 @@ func TestParamsFile(t *testing.T) {
 			names = append(names, e.Name)
 		}
 	}
-	for _, name := range specList {
+	for _, name := range describedParams {
 		if !slices.Contains(names, name) {
-			t.Errorf("spec name %q has no entry", name)
+			t.Errorf("name %q in describedParams has no entry", name)
 		}
 	}
 	for _, name := range names {
-		if !slices.Contains(specList, name) {
-			t.Errorf("entry %q is not in the spec's list", name)
+		if !slices.Contains(describedParams, name) {
+			t.Errorf("entry %q is not in describedParams", name)
 		}
 	}
 }
@@ -99,7 +101,7 @@ func TestParseRejects(t *testing.T) {
 	}
 }
 
-// TestDescribeOrder checks the spec §7 lookup order on a small fixture.
+// TestDescribeOrder checks Describe's lookup order on a small fixture.
 func TestDescribeOrder(t *testing.T) {
 	fixture, err := parse([]byte(`[
 		{"name": "x_*",   "provider": null,   "description": "family, any provider",   "source": "https://e.com", "example": "https://e.com/?x_1=a"},
@@ -137,7 +139,7 @@ func TestDescribeOrder(t *testing.T) {
 }
 
 // TestExamplesRemoved checks that the bundled rules remove every described
-// parameter (spec §7): cleaning each entry's example removes a parameter
+// parameter: cleaning each entry's example removes a parameter
 // matching the entry, credited to the entry's provider when it has one,
 // and Describe returns this entry for that removal.
 func TestExamplesRemoved(t *testing.T) {

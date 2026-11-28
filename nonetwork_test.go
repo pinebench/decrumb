@@ -7,10 +7,10 @@ import (
 	"testing"
 )
 
-// TestNoNetworkImports enforces spec §11: no package built into the binary
-// (cmd/ and internal/) may depend, directly or through another package, on
-// Go's net package, where all network I/O lives. scripts/ is exempt: those
-// are dev-time tools.
+// TestNoNetworkImports enforces decrumb's no-network rule: no package built
+// into the binary (cmd/ and internal/) may depend, directly or through
+// another package, on Go's net package, where all network I/O lives.
+// scripts/ is exempt: those are dev-time tools.
 //
 // It asks the go tool for the full dependency list, so packages added
 // later are covered automatically.

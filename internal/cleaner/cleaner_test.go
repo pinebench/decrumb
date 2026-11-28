@@ -40,7 +40,7 @@ func fixture(tb testing.TB, rulesJSON string) *Cleaner {
 	return New(r)
 }
 
-// TestSharedCases runs testdata/cases.json (spec §10).
+// TestSharedCases runs the shared input/output cases in testdata/cases.json.
 func TestSharedCases(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", "testdata", "cases.json"))
 	if err != nil {
@@ -147,7 +147,7 @@ func TestCleanInvalid(t *testing.T) {
 
 // TestInvalidMessages checks the exact error for each kind of invalid
 // input. Messages describe what the user typed, never our normalization:
-// no "%20" the user didn't type, no Go package names (spec §5).
+// no "%20" the user didn't type, no Go package names.
 func TestInvalidMessages(t *testing.T) {
 	c := bundled(t)
 	tests := []struct {
@@ -242,7 +242,7 @@ func TestValidHosts(t *testing.T) {
 }
 
 // TestRedirectIntoInvisibleHost checks that decrumb never unwraps a
-// redirect into a host with invisible characters (spec §6, steps 1 and 5):
+// redirect into a host with invisible characters (Clean's steps 1 and 5):
 // the redirect link is kept, so nobody is handed a lookalike domain.
 func TestRedirectIntoInvisibleHost(t *testing.T) {
 	c := bundled(t)
@@ -268,7 +268,7 @@ func TestRedirectIntoInvisibleHost(t *testing.T) {
 	}
 }
 
-// TestChanged checks spec §5: changed is true only if something was removed
+// TestChanged checks that changed is true only if something was removed
 // or unwrapped; normalizing alone doesn't count.
 func TestChanged(t *testing.T) {
 	c := bundled(t)
@@ -292,9 +292,9 @@ func TestChanged(t *testing.T) {
 	}
 }
 
-// TestRemovedCredit checks which provider is credited for a removal (§6
-// step 3): the first matching provider in order, site-specific before
-// globalRules.
+// TestRemovedCredit checks which provider is credited for a removal
+// (Clean's step 3): the first matching provider in order, site-specific
+// before globalRules.
 func TestRemovedCredit(t *testing.T) {
 	c := bundled(t)
 	tests := []struct {

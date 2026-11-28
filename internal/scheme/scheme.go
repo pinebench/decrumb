@@ -1,6 +1,6 @@
 // Package scheme answers "does this text start with a URL scheme?" the same
-// way everywhere: for input URLs in the cleaner (spec §6, step 1) and for
-// redirect targets in decode (spec §6, "Redirect target decoding").
+// way everywhere: for input URLs in the cleaner and for redirect targets in
+// decode.
 package scheme
 
 import "strings"

@@ -20,7 +20,7 @@ import (
 	"github.com/pinebench/decrumb/internal/rules/clearurls"
 )
 
-// overridesJSON holds our own additions to the bundled rules (spec §8).
+// overridesJSON holds our own additions to the bundled rules.
 //
 //go:embed overrides.json
 var overridesJSON []byte
@@ -61,13 +61,13 @@ type Provider struct {
 // providerJSON is one provider as written in a rules file.
 type providerJSON struct {
 	URLPattern        string   `json:"urlPattern"`
-	CompleteProvider  bool     `json:"completeProvider"` // ignored (spec §6)
+	CompleteProvider  bool     `json:"completeProvider"` // ignored: nothing to block outside a browser
 	Rules             []string `json:"rules"`
 	ReferralMarketing []string `json:"referralMarketing"`
 	RawRules          []string `json:"rawRules"`
 	Exceptions        []string `json:"exceptions"`
 	Redirections      []string `json:"redirections"`
-	ForceRedirection  bool     `json:"forceRedirection"` // ignored (spec §6)
+	ForceRedirection  bool     `json:"forceRedirection"` // ignored: browser-only behavior
 }
 
 // LoadBundled returns the bundled ClearURLs rules with our overrides merged in.
@@ -92,10 +92,10 @@ func OverrideRuleCount() (int, error) {
 }
 
 // LoadFile returns the rules in the file at path, used exactly as given:
-// overrides are not applied (spec §8, --rules).
+// overrides are not applied.
 //
 // The file is the user's, so every error names the path and is written to
-// be readable without knowing Go (spec §6, "Loading behavior").
+// be readable without knowing Go.
 func LoadFile(path string) (*Rules, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -215,7 +215,7 @@ func providerTypeError(err error) error {
 	return fmt.Errorf("%q has the wrong type", field)
 }
 
-// merge adds extra to base, extend-only (spec §8): new providers are added,
+// merge adds extra to base, extend-only: new providers are added,
 // and for existing providers the lists are appended. Nothing in base is
 // removed or replaced.
 func merge(base, extra map[string]providerJSON) error {
@@ -293,8 +293,7 @@ func compileList(field string, patterns []string, wholeName bool) ([]*regexp.Reg
 }
 
 // compilePattern compiles a pattern case-insensitively, like ClearURLs.
-// With wholeName set, the pattern must match an entire parameter name
-// (spec §6, step 7).
+// With wholeName set, the pattern must match an entire parameter name.
 func compilePattern(pattern string, wholeName bool) (*regexp.Regexp, error) {
 	if pattern == "" {
 		return nil, errors.New("empty pattern")

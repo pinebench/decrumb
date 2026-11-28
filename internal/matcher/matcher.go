@@ -1,4 +1,4 @@
-// Package matcher finds the providers that apply to a URL (spec §6, step 3).
+// Package matcher finds the providers that apply to a URL.
 package matcher
 
 import (

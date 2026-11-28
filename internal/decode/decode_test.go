@@ -41,7 +41,7 @@ func refDecode(s string, limit int) string {
 	return s
 }
 
-// refTarget is the reference for Target, written straight from the spec:
+// refTarget is the reference for Target, written as plainly as possible:
 // decode round by round until the text starts with http(s)://; if it never
 // does, decode once.
 func refTarget(s string) (string, bool) {

@@ -1,4 +1,4 @@
-// Package cli is decrumb's command-line interface (spec §5): flags,
+// Package cli is decrumb's command-line interface: flags,
 // arguments or stdin, plain or JSON output, and exit codes. cmd/decrumb only
 // connects Run to the real process; everything else lives here, so it can be
 // tested without building a binary.
@@ -17,7 +17,7 @@ import (
 	"github.com/pinebench/decrumb/internal/rules/clearurls"
 )
 
-// Exit codes (spec §5).
+// Exit codes.
 const (
 	exitOK      = 0 // success
 	exitInvalid = 1 // at least one invalid input line
@@ -46,6 +46,10 @@ Exit codes: 0 success, 1 invalid input line, 2 usage error,
 3 rules could not be loaded.
 `
 
+// msgRulesNeedsFile is the message for --rules without a file name, whether
+// the value is missing or empty.
+const msgRulesNeedsFile = "decrumb: --rules needs a file name"
+
 // Config is what Run needs from the process around it.
 type Config struct {
 	// Version is printed by --version.
@@ -61,8 +65,8 @@ type Config struct {
 // returns the exit code.
 func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, cfg Config) int {
 	fs := flag.NewFlagSet("decrumb", flag.ContinueOnError)
-	fs.SetOutput(stderr) // where flag reports a bad flag
-	fs.Usage = func() {} // we print the usage ourselves, below
+	fs.SetOutput(io.Discard) // we print flag's errors ourselves, below
+	fs.Usage = func() {}     // and the usage too
 	explainFlag := fs.Bool("explain", false, "")
 	jsonFlag := fs.Bool("json", false, "")
 	rulesFlag := fs.String("rules", "", "")
@@ -79,8 +83,15 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, cfg Config) i
 				io.WriteString(stdout, usage)
 				return exitOK
 			}
-			// flag has already written the reason, e.g. "flag provided
-			// but not defined: -x".
+			if err.Error() == "flag needs an argument: -rules" {
+				// --rules or -rules was the last argument. flag's own
+				// message always shows one dash; use the same message as
+				// for --rules "".
+				fmt.Fprintln(stderr, msgRulesNeedsFile)
+			} else {
+				// flag's reason, e.g. "flag provided but not defined: -x".
+				fmt.Fprintln(stderr, err)
+			}
 			io.WriteString(stderr, usage)
 			return exitUsage
 		}
@@ -95,7 +106,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, cfg Config) i
 	rulesSet := false
 	fs.Visit(func(f *flag.Flag) { rulesSet = rulesSet || f.Name == "rules" })
 	if rulesSet && *rulesFlag == "" {
-		fmt.Fprintln(stderr, "decrumb: --rules needs a file name")
+		fmt.Fprintln(stderr, msgRulesNeedsFile)
 		io.WriteString(stderr, usage)
 		return exitUsage
 	}
@@ -175,7 +186,7 @@ func takesValue(fs *flag.FlagSet, arg string) bool {
 }
 
 // bom is the UTF-8 byte order mark. Windows PowerShell 5.1 and older
-// Notepad put one at the start of text, so it is dropped there (spec §5).
+// Notepad put one at the start of text, so it is dropped there.
 var bom = []byte{0xEF, 0xBB, 0xBF}
 
 // errTooLong is the error for an input line over maxLineLen.
@@ -225,7 +236,7 @@ func loadRules(path string) (*rules.Rules, error) {
 }
 
 // printVersion writes the --version text, including the attribution that
-// the rules' license requires (spec §8).
+// the rules' license requires.
 func printVersion(stdout, stderr io.Writer, version string) int {
 	src, err := clearurls.BundledSource()
 	if err != nil {

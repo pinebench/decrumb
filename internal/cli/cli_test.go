@@ -176,7 +176,7 @@ func TestBundledRules(t *testing.T) {
 }
 
 // TestBOM checks that a UTF-8 byte order mark is dropped at the very start
-// of stdin only (spec §5).
+// of stdin only.
 func TestBOM(t *testing.T) {
 	const bom = "\xEF\xBB\xBF"
 	tests := []struct {
@@ -235,7 +235,7 @@ func TestBOM(t *testing.T) {
 }
 
 // TestFlagsAnywhere checks that flags may come before, between or after
-// URLs, and that "--" ends the flags (spec §5).
+// URLs, and that "--" ends the flags.
 func TestFlagsAnywhere(t *testing.T) {
 	const a, b = "https://a.example/?utm_source=x", "https://b.example/?fbclid=y"
 	jsonOf := func(urls ...string) string {
@@ -300,7 +300,7 @@ func TestFlagsAnywhereUsageErrors(t *testing.T) {
 	}{
 		{"unknown flag after a URL", []string{"https://a.example/", "--nope"}, "flag provided but not defined: -nope\n", exitUsage},
 		{"unknown flag between URLs", []string{"https://a.example/", "-x", "https://b.example/"}, "flag provided but not defined: -x\n", exitUsage},
-		{"missing value at the end", []string{"https://a.example/", "--rules"}, "flag needs an argument: -rules\n", exitUsage},
+		{"missing value at the end", []string{"https://a.example/", "--rules"}, "decrumb: --rules needs a file name\n", exitUsage},
 		{"bad bool value after a URL", []string{"https://a.example/", "--json=maybe"}, "invalid boolean value", exitUsage},
 		{"-- as the value of --rules", []string{"--rules", "--", "https://a.example/"}, "decrumb: --: file not found\n", exitRules},
 	}
@@ -359,8 +359,10 @@ func TestUsageErrors(t *testing.T) {
 		wantErr string
 	}{
 		{"unknown flag", []string{"--nope"}, "flag provided but not defined: -nope\n"},
-		{"missing flag value", []string{"--rules"}, "flag needs an argument: -rules\n"},
+		{"missing flag value", []string{"--rules"}, "decrumb: --rules needs a file name\n"},
+		{"missing flag value, one dash", []string{"-rules"}, "decrumb: --rules needs a file name\n"},
 		{"empty --rules value", []string{"--rules", ""}, "decrumb: --rules needs a file name\n"},
+		{"unknown flag before --rules", []string{"--nope", "--rules"}, "flag provided but not defined: -nope\n"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -671,7 +673,7 @@ func (w *recordingWriter) String() string {
 }
 
 // TestJSONIsStreamed checks that each result is written as soon as it is
-// cleaned, not all together at the end (spec §5).
+// cleaned, not all together at the end.
 func TestJSONIsStreamed(t *testing.T) {
 	t.Run("one write per result, in order", func(t *testing.T) {
 		const n = 500
@@ -732,7 +734,7 @@ func waitFor(t *testing.T, w *recordingWriter, want string) {
 	}
 }
 
-// TestLineLengthLimit checks the 2 MB line limit (spec §5).
+// TestLineLengthLimit checks the 2 MB line limit.
 func TestLineLengthLimit(t *testing.T) {
 	// longURL returns a URL of exactly size bytes that ends in a tracking
 	// parameter, so a cleaned result is recognizable.
@@ -841,7 +843,7 @@ func TestLineReader(t *testing.T) {
 }
 
 // TestRulesFile checks --rules with a good file and with broken ones: the
-// message must be readable without knowing Go (spec §6, "Loading behavior").
+// message must be readable without knowing Go.
 func TestRulesFile(t *testing.T) {
 	t.Run("valid file, used alone without overrides", func(t *testing.T) {
 		// gbraid is removed only by our overrides, which --rules disables.

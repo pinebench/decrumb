@@ -8,7 +8,7 @@ import (
 	"github.com/pinebench/decrumb/internal/rules"
 )
 
-// TestOverrides checks our own globalRules additions (spec §8): the bundled
+// TestOverrides checks our own globalRules additions: the bundled
 // upstream rules alone don't remove these parameters, and with our
 // overrides each one is removed and credited to globalRules.
 func TestOverrides(t *testing.T) {
