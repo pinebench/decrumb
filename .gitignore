@@ -31,5 +31,5 @@ Thumbs.db
 .claude/settings.local.json
 CLAUDE.local.md
 CLAUDE.md
-./claude/
+.claude/
 specs/
