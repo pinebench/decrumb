@@ -313,5 +313,25 @@
     "input": "https://пример.рф/статья?utm_source=newsletter&id=7",
     "output": "https://пример.рф/статья?id=7",
     "note": "international domain name: accepted and cleaned; the host is left as typed (only invisible characters make a host invalid)"
+  },
+  {
+    "input": "https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fexample.com%2Farticle%3Futm_source%3Dlinkedin%26id%3D42&urlhash=Xy7Q&trk=public_post-text",
+    "output": "https://example.com/article?id=42",
+    "note": "LinkedIn redirect (redir/redirect): the percent-encoded url= target is decoded, unwrapped, then cleaned (utm_source removed, id kept)"
+  },
+  {
+    "input": "https://www.linkedin.com/safety/go?url=https%3A%2F%2Fblog.example.org%2Fpost%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial&trk=flagship-messaging-web&messageThreadUrn=urn%3Ali%3AmessagingThread%3A2-AbCdEf123456",
+    "output": "https://blog.example.org/post",
+    "note": "LinkedIn redirect (safety/go): the url= target is unwrapped and cleaned; LinkedIn's own trk and messageThreadUrn go with the wrapper"
+  },
+  {
+    "input": "https://www.google.com/async/bgasy?ei=Zx9QaBcDeFgHiJkL&ved=0ahUKEwiAbCdEfGh&yv=3",
+    "output": "https://www.google.com/async/bgasy?ei=Zx9QaBcDeFgHiJkL&ved=0ahUKEwiAbCdEfGh&yv=3",
+    "note": "per-provider exceptions: google is skipped for google.<tld>/async/ URLs, so ei and ved (removed by google on other pages) are kept"
+  },
+  {
+    "input": "https://click.redditmail.com/c/q1w2e3?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fgolang%2Fcomments%2Fq1w2e3%2Fsome_post%2F%3Fref_source%3Demail%26correlation_id%3D5f1e2d3c-0000-4abc-9def-123456789abc&t=1",
+    "output": "https://www.reddit.com/r/golang/comments/q1w2e3/some_post/",
+    "note": "reddit mail link: click.redditmail.com url= target is unwrapped, then reddit removes ref_source and correlation_id"
   }
 ]
